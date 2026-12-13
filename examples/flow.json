@@ -1,0 +1,150 @@
+[
+  {
+    "action": "register",
+    "body": {
+      "person": "J",
+      "skills": [
+        "SQL",
+        "Python"
+      ],
+      "tracks": [
+        "数据",
+        "开发"
+      ],
+      "pace": 50
+    },
+    "expect": {
+      "pace": 50
+    }
+  },
+  {
+    "action": "exhibit",
+    "body": {
+      "stall": "A",
+      "track": "数据",
+      "abilities": [
+        "SQL"
+      ],
+      "xpos": 50,
+      "ypos": 0,
+      "duration": 5,
+      "closes": 90
+    },
+    "expect": {
+      "duration": 5
+    }
+  },
+  {
+    "action": "exhibit",
+    "body": {
+      "stall": "B",
+      "track": "开发",
+      "abilities": [
+        "Python"
+      ],
+      "xpos": 100,
+      "ypos": 0,
+      "duration": 5,
+      "closes": 90
+    },
+    "expect": {
+      "duration": 5
+    }
+  },
+  {
+    "action": "queueup",
+    "body": {
+      "stall": "A",
+      "waiting": 0,
+      "vacancies": 1,
+      "stamp": 1
+    },
+    "expect": {
+      "delay": 0
+    }
+  },
+  {
+    "action": "queueup",
+    "body": {
+      "stall": "B",
+      "waiting": 0,
+      "vacancies": 1,
+      "stamp": 1
+    },
+    "expect": {
+      "delay": 0
+    }
+  },
+  {
+    "action": "itinerary",
+    "body": {
+      "walk": "W",
+      "person": "J",
+      "start_min": 2,
+      "finish_min": 14
+    },
+    "expect": {
+      "stops": [
+        "A",
+        "B"
+      ],
+      "payoff": 23
+    }
+  },
+  {
+    "action": "checkin",
+    "body": {
+      "slip": "X",
+      "walk": "W",
+      "stall": "B",
+      "minute": 4
+    },
+    "error": "stop_order"
+  },
+  {
+    "action": "checkin",
+    "body": {
+      "slip": "X",
+      "walk": "W",
+      "stall": "A",
+      "minute": 3
+    },
+    "expect": {
+      "depart": 8
+    }
+  },
+  {
+    "action": "queueup",
+    "body": {
+      "stall": "B",
+      "waiting": 3,
+      "vacancies": 1,
+      "stamp": 7
+    },
+    "expect": {
+      "delay": 15
+    }
+  },
+  {
+    "action": "checkin",
+    "body": {
+      "slip": "Y",
+      "walk": "W",
+      "stall": "B",
+      "minute": 9
+    },
+    "error": "reroute"
+  },
+  {
+    "action": "itinerary",
+    "body": {
+      "walk": "W2",
+      "person": "J",
+      "start_min": 8,
+      "finish_min": 14
+    },
+    "expect": {
+      "stops": []
+    }
+  }
+]
